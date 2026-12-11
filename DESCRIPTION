@@ -70,6 +70,7 @@ Collate:
     'get.polymod.WAIFW.R'
     'get.prem.WAIFW.R'
     'get.routine.time.age.specific.R'
+    'get.routine.time.age.specific.overlapping.ages.R'
     'get.schoolvacc.time.age.specific.R'
     'get.seasonal.mult.R'
     'get.sia.time.age.specific.R'
@@ -117,4 +118,4 @@ Collate:
     'space.wrapper.surv.prob.over.age.R'
     'space.wrapper.surv.prob.over.age.time.R'
     'toProportions.R'
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.0

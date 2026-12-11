@@ -166,18 +166,33 @@ setMethod("run",
             births.each.timestep[1] <- tmp.trans@birth.rate
 
             #generate the age and time specific vaccination matrix
-            routine <- get.routine.time.age.specific(time.step= exper@step.size*12,
-                                                     age.classes=exper@trans@age.class,
-                                                     time.specific.MR1cov=exper@time.specific.MR1cov,
-                                                     age.min.MR1=exper@time.specific.min.age.MR1,
-                                                     age.max.MR1=exper@time.specific.max.age.MR1,
-                                                     time.specific.MR2cov=exper@time.specific.MR2cov,
-                                                     age.min.MR2=exper@time.specific.min.age.MR2,
-                                                     age.max.MR2=exper@time.specific.max.age.MR2,
-                                                     obj.vcdf.MR1=exper@obj.vcdf.MR1,
-                                                     obj.vcdf.MR2=exper@obj.vcdf.MR2,
-                                                     obj.prob.vsucc=exper@obj.prob.vsucc,
-                                                     MR1MR2correlation=FALSE)
+            if (exper@time.specific.max.age.MR1[1]<=exper@time.specific.min.age.MR2[1]){
+              routine <- get.routine.time.age.specific(time.step= exper@step.size*12,
+                                                       age.classes=exper@trans@age.class,
+                                                       time.specific.MR1cov=exper@time.specific.MR1cov,
+                                                       age.min.MR1=exper@time.specific.min.age.MR1,
+                                                       age.max.MR1=exper@time.specific.max.age.MR1,
+                                                       time.specific.MR2cov=exper@time.specific.MR2cov,
+                                                       age.min.MR2=exper@time.specific.min.age.MR2,
+                                                       age.max.MR2=exper@time.specific.max.age.MR2,
+                                                       obj.vcdf.MR1=exper@obj.vcdf.MR1,
+                                                       obj.vcdf.MR2=exper@obj.vcdf.MR2,
+                                                       obj.prob.vsucc=exper@obj.prob.vsucc,
+                                                       MR1MR2correlation=FALSE)
+            } else {
+              routine <- get.routine.time.age.specific.overlapping.ages(time.step= exper@step.size*12,
+                                                                        age.classes=exper@trans@age.class,
+                                                                        time.specific.MR1cov=exper@time.specific.MR1cov,
+                                                                        age.min.MR1=exper@time.specific.min.age.MR1,
+                                                                        age.max.MR1=exper@time.specific.max.age.MR1,
+                                                                        time.specific.MR2cov=exper@time.specific.MR2cov,
+                                                                        age.min.MR2=exper@time.specific.min.age.MR2,
+                                                                        age.max.MR2=exper@time.specific.max.age.MR2,
+                                                                        obj.vcdf.MR1=exper@obj.vcdf.MR1,
+                                                                        obj.vcdf.MR2=exper@obj.vcdf.MR2,
+                                                                        obj.prob.vsucc=exper@obj.prob.vsucc,
+                                                                        MR1MR2correlation=FALSE)
+            }
             routine.intro <- rep(0, numTimeSteps)
             if (any(exper@time.specific.MR1cov!=0)) routine.intro[min(which(exper@time.specific.MR1cov>0))*(1/exper@step.size)+1] <- 1
             if (any(exper@time.specific.MR2cov!=0)) routine.intro[min(which(exper@time.specific.MR2cov>0))*(1/exper@step.size)+1] <- 1
@@ -325,19 +340,33 @@ setMethod("run",
             births.each.timestep <- growth.rate.each.timestep <- rep(NA, numTimeSteps)
             births.each.timestep[1] <- tmp.trans@birth.rate
 
-            routine <- get.routine.time.age.specific(
-              time.step              = exper@step.size*12,
-              age.classes            = exper@trans@age.class,
-              time.specific.MR1cov  = exper@time.specific.MR1cov,
-              age.min.MR1            = exper@time.specific.min.age.MR1,
-              age.max.MR1            = exper@time.specific.max.age.MR1,
-              time.specific.MR2cov  = exper@time.specific.MR2cov,
-              age.min.MR2            = exper@time.specific.min.age.MR2,
-              age.max.MR2            = exper@time.specific.max.age.MR2,
-              obj.vcdf.MR1           = exper@obj.vcdf.MR1,
-              obj.vcdf.MR2           = exper@obj.vcdf.MR2,
-              obj.prob.vsucc         = exper@obj.prob.vsucc,
-              MR1MR2correlation      = exper@MR1MR2correlation)
+            if (exper@time.specific.max.age.MR1[1]<=exper@time.specific.min.age.MR2[1]){
+              routine <- get.routine.time.age.specific(time.step= exper@step.size*12,
+                                                       age.classes=exper@trans@age.class,
+                                                       time.specific.MR1cov=exper@time.specific.MR1cov,
+                                                       age.min.MR1=exper@time.specific.min.age.MR1,
+                                                       age.max.MR1=exper@time.specific.max.age.MR1,
+                                                       time.specific.MR2cov=exper@time.specific.MR2cov,
+                                                       age.min.MR2=exper@time.specific.min.age.MR2,
+                                                       age.max.MR2=exper@time.specific.max.age.MR2,
+                                                       obj.vcdf.MR1=exper@obj.vcdf.MR1,
+                                                       obj.vcdf.MR2=exper@obj.vcdf.MR2,
+                                                       obj.prob.vsucc=exper@obj.prob.vsucc,
+                                                       MR1MR2correlation=FALSE)
+            } else {
+              routine <- get.routine.time.age.specific.overlapping.ages(time.step= exper@step.size*12,
+                                                                        age.classes=exper@trans@age.class,
+                                                                        time.specific.MR1cov=exper@time.specific.MR1cov,
+                                                                        age.min.MR1=exper@time.specific.min.age.MR1,
+                                                                        age.max.MR1=exper@time.specific.max.age.MR1,
+                                                                        time.specific.MR2cov=exper@time.specific.MR2cov,
+                                                                        age.min.MR2=exper@time.specific.min.age.MR2,
+                                                                        age.max.MR2=exper@time.specific.max.age.MR2,
+                                                                        obj.vcdf.MR1=exper@obj.vcdf.MR1,
+                                                                        obj.vcdf.MR2=exper@obj.vcdf.MR2,
+                                                                        obj.prob.vsucc=exper@obj.prob.vsucc,
+                                                                        MR1MR2correlation=FALSE)
+            }
 
             routine.intro <- rep(0, numTimeSteps)
             if (any(exper@time.specific.MR1cov!=0)) routine.intro[min(which(exper@time.specific.MR1cov>0))*(1/exper@step.size)+1] <- 1
@@ -821,18 +850,33 @@ setMethod("run",
             }
 
             #generate the age and time specific vaccination matrices for routine and SIAs
-            routine <- get.routine.time.age.specific(time.step= exper@step.size*12,
-                                                     age.classes=exper@trans@age.class,
-                                                     time.specific.MR1cov=exper@time.specific.MR1cov,
-                                                     age.min.MR1=exper@time.specific.min.age.MR1,
-                                                     age.max.MR1=exper@time.specific.max.age.MR1,
-                                                     time.specific.MR2cov=exper@time.specific.MR2cov,
-                                                     age.min.MR2=exper@time.specific.min.age.MR2,
-                                                     age.max.MR2=exper@time.specific.max.age.MR2,
-                                                     obj.vcdf.MR1=exper@obj.vcdf.MR1,
-                                                     obj.vcdf.MR2=exper@obj.vcdf.MR2,
-                                                     obj.prob.vsucc=exper@obj.prob.vsucc,
-                                                     MR1MR2correlation=exper@MR1MR2correlation)
+            if (exper@time.specific.max.age.MR1[1]<=exper@time.specific.min.age.MR2[1]){
+              routine <- get.routine.time.age.specific(time.step= exper@step.size*12,
+                                                       age.classes=exper@trans@age.class,
+                                                       time.specific.MR1cov=exper@time.specific.MR1cov,
+                                                       age.min.MR1=exper@time.specific.min.age.MR1,
+                                                       age.max.MR1=exper@time.specific.max.age.MR1,
+                                                       time.specific.MR2cov=exper@time.specific.MR2cov,
+                                                       age.min.MR2=exper@time.specific.min.age.MR2,
+                                                       age.max.MR2=exper@time.specific.max.age.MR2,
+                                                       obj.vcdf.MR1=exper@obj.vcdf.MR1,
+                                                       obj.vcdf.MR2=exper@obj.vcdf.MR2,
+                                                       obj.prob.vsucc=exper@obj.prob.vsucc,
+                                                       MR1MR2correlation=FALSE)
+            } else {
+              routine <- get.routine.time.age.specific.overlapping.ages(time.step= exper@step.size*12,
+                                                                        age.classes=exper@trans@age.class,
+                                                                        time.specific.MR1cov=exper@time.specific.MR1cov,
+                                                                        age.min.MR1=exper@time.specific.min.age.MR1,
+                                                                        age.max.MR1=exper@time.specific.max.age.MR1,
+                                                                        time.specific.MR2cov=exper@time.specific.MR2cov,
+                                                                        age.min.MR2=exper@time.specific.min.age.MR2,
+                                                                        age.max.MR2=exper@time.specific.max.age.MR2,
+                                                                        obj.vcdf.MR1=exper@obj.vcdf.MR1,
+                                                                        obj.vcdf.MR2=exper@obj.vcdf.MR2,
+                                                                        obj.prob.vsucc=exper@obj.prob.vsucc,
+                                                                        MR1MR2correlation=FALSE)
+            }
             routine.intro <- rep(0, numTimeSteps)
             if (any(exper@time.specific.MR1cov!=0)) routine.intro[min(which(exper@time.specific.MR1cov>0))*(1/exper@step.size)+1] <- 1
             if (any(exper@time.specific.MR2cov!=0)) routine.intro[min(which(exper@time.specific.MR2cov>0))*(1/exper@step.size)+1] <- 1
