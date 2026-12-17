@@ -178,7 +178,7 @@ setMethod("run",
                                                        obj.vcdf.MR1=exper@obj.vcdf.MR1,
                                                        obj.vcdf.MR2=exper@obj.vcdf.MR2,
                                                        obj.prob.vsucc=exper@obj.prob.vsucc,
-                                                       MR1MR2correlation=FALSE)
+                                                       MR1MR2correlation=exper@MR1MR2correlation)
             } else {
               routine <- get.routine.time.age.specific.overlapping.ages(time.step= exper@step.size*12,
                                                                         age.classes=exper@trans@age.class,
@@ -191,7 +191,7 @@ setMethod("run",
                                                                         obj.vcdf.MR1=exper@obj.vcdf.MR1,
                                                                         obj.vcdf.MR2=exper@obj.vcdf.MR2,
                                                                         obj.prob.vsucc=exper@obj.prob.vsucc,
-                                                                        MR1MR2correlation=FALSE)
+                                                                        MR1MR2correlation=exper@MR1MR2correlation)
             }
             routine.intro <- rep(0, numTimeSteps)
             if (any(exper@time.specific.MR1cov!=0)) routine.intro[min(which(exper@time.specific.MR1cov>0))*(1/exper@step.size)+1] <- 1
@@ -352,7 +352,7 @@ setMethod("run",
                                                        obj.vcdf.MR1=exper@obj.vcdf.MR1,
                                                        obj.vcdf.MR2=exper@obj.vcdf.MR2,
                                                        obj.prob.vsucc=exper@obj.prob.vsucc,
-                                                       MR1MR2correlation=FALSE)
+                                                       MR1MR2correlation=exper@MR1MR2correlation)
             } else {
               routine <- get.routine.time.age.specific.overlapping.ages(time.step= exper@step.size*12,
                                                                         age.classes=exper@trans@age.class,
@@ -365,7 +365,7 @@ setMethod("run",
                                                                         obj.vcdf.MR1=exper@obj.vcdf.MR1,
                                                                         obj.vcdf.MR2=exper@obj.vcdf.MR2,
                                                                         obj.prob.vsucc=exper@obj.prob.vsucc,
-                                                                        MR1MR2correlation=FALSE)
+                                                                        MR1MR2correlation=exper@MR1MR2correlation)
             }
 
             routine.intro <- rep(0, numTimeSteps)
@@ -862,7 +862,7 @@ setMethod("run",
                                                        obj.vcdf.MR1=exper@obj.vcdf.MR1,
                                                        obj.vcdf.MR2=exper@obj.vcdf.MR2,
                                                        obj.prob.vsucc=exper@obj.prob.vsucc,
-                                                       MR1MR2correlation=FALSE)
+                                                       MR1MR2correlation=exper@MR1MR2correlation)
             } else {
               routine <- get.routine.time.age.specific.overlapping.ages(time.step= exper@step.size*12,
                                                                         age.classes=exper@trans@age.class,
@@ -875,7 +875,7 @@ setMethod("run",
                                                                         obj.vcdf.MR1=exper@obj.vcdf.MR1,
                                                                         obj.vcdf.MR2=exper@obj.vcdf.MR2,
                                                                         obj.prob.vsucc=exper@obj.prob.vsucc,
-                                                                        MR1MR2correlation=FALSE)
+                                                                        MR1MR2correlation=exper@MR1MR2correlation)
             }
             routine.intro <- rep(0, numTimeSteps)
             if (any(exper@time.specific.MR1cov!=0)) routine.intro[min(which(exper@time.specific.MR1cov>0))*(1/exper@step.size)+1] <- 1
@@ -1138,7 +1138,7 @@ setMethod("run",
                                                                    obj.vcdf.MR1=exper@obj.vcdf.MR1,
                                                                    obj.vcdf.MR2=exper@obj.vcdf.MR2,
                                                                    obj.prob.vsucc=exper@obj.prob.vsucc,
-                                                                   MR1MR2correlation=F)
+                                                                   MR1MR2correlation=F) #xxamy to look into if should be hardcoded
 
             #getting year of routine introductions
             routine.intro <- rep(0, T)
